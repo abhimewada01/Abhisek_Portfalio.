@@ -274,24 +274,6 @@ export function Services() {
 
 const projects: Project[] = [
   {
-    title: "Personal Developer Portfolio",
-    tag: "Personal Portfolio • Live",
-    url: "portfolio-two-tau-j51xfepomc.vercel.app",
-    liveUrl: "https://portfolio-two-tau-j51xfepomc.vercel.app/",
-    badge: "🟢 Live Portfolio",
-    problem:
-      "A personal portfolio showcasing my web development projects, technical skills, experience, and professional certifications.",
-    features: [
-      "Responsive portfolio website deployed on Vercel",
-      "Project, skills, experience, and certifications sections",
-      "Contact form for freelance and developer role inquiries",
-    ],
-    tech: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
-    link: "https://portfolio-two-tau-j51xfepomc.vercel.app/",
-    gradient: "from-violet-500/20 via-fuchsia-500/15 to-secondary",
-    role: "Developer — Designed, built, and deployed my personal portfolio website.",
-  },
-  {
     title: "Abhi Academy",
     tag: "Production Live App • 7000+ Users",
     url: "www.abhiacademy.in",
