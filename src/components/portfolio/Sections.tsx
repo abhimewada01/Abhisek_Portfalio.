@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import profileImage from "@/assets/profile.jpg";
 import skillearnImage from "@/assets/skillearn.png";
-import hospitalImage from "@/assets/hospital.png";
 import narmadaHospitalImage from "@/assets/narmada_hospital.png";
+import uciSarthiImage from "@/assets/uci-sarthi.png";
 import { FloatingDock } from "@/components/portfolio/FloatingDock";
 import { ProjectModal, type Project } from "@/components/portfolio/ProjectModal";
 import { Button } from "@/components/ui/button";
@@ -274,6 +274,24 @@ export function Services() {
 
 const projects: Project[] = [
   {
+    title: "Personal Developer Portfolio",
+    tag: "Personal Portfolio • Live",
+    url: "portfolio-two-tau-j51xfepomc.vercel.app",
+    liveUrl: "https://portfolio-two-tau-j51xfepomc.vercel.app/",
+    badge: "🟢 Live Portfolio",
+    problem:
+      "A personal portfolio showcasing my web development projects, technical skills, experience, and professional certifications.",
+    features: [
+      "Responsive portfolio website deployed on Vercel",
+      "Project, skills, experience, and certifications sections",
+      "Contact form for freelance and developer role inquiries",
+    ],
+    tech: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+    link: "https://portfolio-two-tau-j51xfepomc.vercel.app/",
+    gradient: "from-violet-500/20 via-fuchsia-500/15 to-secondary",
+    role: "Developer — Designed, built, and deployed my personal portfolio website.",
+  },
+  {
     title: "Abhi Academy",
     tag: "Production Live App • 7000+ Users",
     url: "www.abhiacademy.in",
@@ -323,30 +341,23 @@ const projects: Project[] = [
     ],
   },
   {
-    title: "Healthcare Clinic Management System",
-    tag: "Full-Stack System • Python & React",
-    url: "github.com/abhimewada01",
-    liveUrl: "https://github.com/abhimewada01",
-    githubUrl: "https://github.com/abhimewada01",
-    badge: "🏥 Full-Stack Web App",
-    image: hospitalImage,
+    title: "UCI Sarthi",
+    tag: "Education Platform • Live App & Website",
+    url: "ucisarthi.in",
+    liveUrl: "https://ucisarthi.in/",
+    badge: "🟢 Live App & Website",
+    image: uciSarthiImage,
     problem:
-      "Medical clinics require a unified, secure system to manage electronic health records (EHR), doctor consultation shifts, patient triage, and online appointment scheduling.",
+      "An exam preparation platform from Upendra Competition Institute for students preparing for SSC, Railway, MPPSC, and MP Police exams.",
     features: [
-      "Patient health record management, OPD consultation log, and history tracking",
-      "Doctor appointment scheduling with real-time status management & triage workflows",
-      "Python & Django REST backend with relational database architecture & data validation",
-      "Responsive, high-usability administrative interface built with React & Tailwind CSS",
+      "Structured courses and revision notes for competitive exams",
+      "Live mock tests with ranks and full solutions",
+      "Web experience with access to the UCI Sarthi app",
     ],
-    tech: ["Python", "Django", "React", "SQLite", "REST APIs"],
-    link: "https://github.com/abhimewada01",
-    gradient: "from-blue-500/20 via-indigo-500/15 to-secondary",
-    role: "Full-Stack Developer — Designed database schema, Django REST API endpoints, and React frontend dashboard.",
-    metrics: [
-      { label: "Backend", value: "Django REST" },
-      { label: "Architecture", value: "Full-Stack" },
-      { label: "Security", value: "Role-Based Auth" },
-    ],
+    tech: ["Education", "Exam Preparation", "Online Learning"],
+    link: "https://ucisarthi.in/",
+    gradient: "from-orange-500/20 via-amber-500/15 to-secondary",
+    role: "Developer — Built and deployed the UCI Sarthi exam preparation platform.",
   },
 ];
 
@@ -657,8 +668,10 @@ const experience = [
 ];
 
 const certs = [
-  { title: "Frontend Web Developer Certificate", issuer: "Infosys Springboard" },
-  { title: "IoT (Internet of Things) Workshop", issuer: "SISTec Bhopal" },
+  { title: "Frontend Web Developer Certificate", issuer: "Infosys Springboard", url: CERTS_URL },
+  { title: "IoT (Internet of Things) Workshop", issuer: "SISTec Bhopal", url: CERTS_URL },
+  { title: "Full Stack Developer", issuer: "IBM", url: "https://drive.google.com/file/d/15OXGx-YzFSlDNQQKFb-SWCxTDNV3ygyT/view" },
+  { title: "Python Essentials", issuer: "", url: "https://drive.google.com/file/d/1h4kFLoF7r54xsfK0jjGmpdxKdxnF8rDt/view" },
 ];
 
 export function Certifications() {
@@ -682,11 +695,11 @@ export function Certifications() {
                 </div>
                 <div>
                   <h3 className="text-[18px] font-semibold text-foreground">{c.title}</h3>
-                  <p className="mt-1 text-[12px] font-medium text-muted-foreground">{c.issuer}</p>
+                  {c.issuer && <p className="mt-1 text-[12px] font-medium text-muted-foreground">{c.issuer}</p>}
                 </div>
               </div>
               <Button asChild variant="outline">
-                <a href={CERTS_URL} target="_blank" rel="noopener noreferrer">
+                <a href={c.url} target="_blank" rel="noopener noreferrer">
                   View Certificate
                   <span className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-[3px]" aria-hidden="true">↗</span>
                 </a>
